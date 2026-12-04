@@ -1,0 +1,24 @@
+# DRAFT - research code, results unreviewed.
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinyinfer"
+version = "0.1.0"
+requires-python = ">=3.14,<3.15"
+dependencies = ["numpy==2.5.1", "tokenizers==0.23.2"]
+
+[project.optional-dependencies]
+# The oracle and the tests only; nothing under python/tinyinfer imports these.
+test = ["pytest==9.1.1", "torch==2.14.0", "transformers==5.17.0", "safetensors==0.8.0"]
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python", "."]
+
+[tool.setuptools.package-data]
+tinyinfer = ["models.json"]
