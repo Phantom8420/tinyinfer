@@ -1,0 +1,36 @@
+{
+  "_header": "DRAFT - research code, results unreviewed.",
+  "machine": {
+    "ram_smbios_type": 35,
+    "ram_bytes": 17179869184,
+    "battery_status": 2,
+    "power_scheme": "Power Scheme GUID: 6d4a03df-2de5-40af-90a3-0d19de833ec5  (ASUS Recommended)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "os": "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "threads": 16,
+    "ram_free_kib": 7323604,
+    "ram_configured_mts": 4800,
+    "cores": 12,
+    "ram_modules": 8,
+    "ram_rated_mts": 6400,
+    "python": "3.14.2",
+    "packages": {
+      "numpy": "2.5.1",
+      "torch": "2.14.0",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2"
+    }
+  },
+  "model": "SmolLM2-135M",
+  "prompt": "long_prose",
+  "float64_max_abs_logit_diff": {
+    "unmodified": 5.062698560820422e-06,
+    "official RoPE tables": 2.4513724383723456e-13,
+    "float64 RoPE tables": 3.416573421244351e-05,
+    "planted: norm eps 1e-6 for 1e-5": 0.0184750341930906,
+    "planted: RoPE base 0.1 percent high": 0.00948203541650372,
+    "planted: one last-layer weight 5 percent high": 0.00037435044972100595,
+    "planted: mask admits one future token": 34.87735926694738,
+    "planted: rotation reversed": 36.26166634644089
+  }
+}
