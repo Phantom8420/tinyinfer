@@ -1,0 +1,25 @@
+# DRAFT - research code, results unreviewed.
+[package]
+name = "tinyinfer-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+autotests = false
+autobenches = false
+
+[lib]
+name = "tinyinfer_engine"
+path = "engine/src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rayon = "=1.12.0"
+
+[[test]]
+name = "alloc"
+path = "engine/tests/alloc.rs"
+
+[profile.release]
+codegen-units = 1
+lto = true
