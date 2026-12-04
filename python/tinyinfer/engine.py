@@ -16,7 +16,7 @@ from tinyinfer.safetensors import load_float32
 LIB_PATH = Path(os.environ.get(
     "TINYINFER_ENGINE", Path(__file__).resolve().parents[2] / "target" / "release" / "tinyinfer_engine.dll"))
 # Chosen from the thread sweep in results/phase2_threads.json (docs/engine.md).
-DEFAULT_THREADS = 4
+DEFAULT_THREADS = 8
 ERRORS = {1: "start beyond cache or past max_seq", 2: "token id out of range", 3: "output size", 4: "bad config"}
 LAYER_WEIGHTS = ["input_layernorm", "self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
                  "post_attention_layernorm", "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
