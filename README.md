@@ -3,28 +3,31 @@ DRAFT - research code, results unreviewed.
 # tinyinfer
 
 A CPU inference engine for small Llama-architecture language models, built from first principles.
-**Status: Phase 1 of 6.** Model loading and a plain reference forward pass with parity tests. There is no optimised
-engine yet, and no performance claim.
+**Status: Phase 2 of 6.** A NumPy reference forward pass with parity tests (Phase 1), and a Rust engine with a
+KV cache, AVX2 kernels and threads that matches it (Phase 2). Speeds so far compare the engine only with itself.
 
 ## Install (Windows, Python 3.14)
 
 ```powershell
 python -m pip install -e .[test]
+cargo build --release
 python -m tinyinfer.download
 python -m pytest -rs
 ```
 
 The download is about 1 GB from Hugging Face, checked against pinned SHA-256 sums. The models are SmolLM2-360M and
 SmolLM2-135M, Apache-2.0 according to their model cards. They are stored in `%LOCALAPPDATA%\tinyinfer\models`
-(set `TINYINFER_MODELS` to move them), never in this repository. The tests took about 20 minutes on the machine in
-RESULTS.md, because greedy parity recomputes the full sequence for every token. `make` targets exist but `make` is
+(set `TINYINFER_MODELS` to move them), never in this repository. `cargo` comes from rustup (Rust 1.100.1, host
+`x86_64-pc-windows-gnu`); `cargo test --release` runs the Rust tests. The 100 Python tests took about 17 minutes on the
+machine in RESULTS.md, mostly because the reference's greedy parity recomputes the full sequence for every token. `make` targets exist but `make` is
 not required.
 
 ## Layout
 
 | path | contents |
 |---|---|
-| `python/tinyinfer/` | safetensors loader, config, tokenizer glue, downloader with checksums |
+| `engine/` | Rust engine: kernels, forward pass with KV cache, C ABI; `Cargo.toml` is at the root |
+| `python/tinyinfer/` | safetensors loader, config, tokenizer glue, downloader with checksums, engine front end |
 | `reference/` | NumPy forward pass; `oracle.py` wraps the official implementation |
 | `bench/` | parity measurement, planted-bug sensitivity, report writer, machine specs |
 | `tests/`, `docs/`, `results/` | tests, derivations, measured data |
@@ -36,9 +39,13 @@ not required.
 |---|---|---|
 | parity data | `python -m bench.parity` | `results/phase1_parity.json` |
 | planted-bug data | `python -m bench.parity_sensitivity` | `results/phase1_parity_sensitivity.json` |
+| engine parity | `python -m bench.engine_parity` | `results/phase2_parity.json` |
+| optimisation log | `python -m bench.engine_speed steps` | `results/phase2_optimisation_log.json` |
+| thread sweep | `python -m bench.engine_speed threads` | `results/phase2_threads.json` |
 | tables in RESULTS.md | `python -m bench.report` | `RESULTS.md` |
 
-Docs: [models](docs/models.md), [forward pass and RoPE](docs/forward_pass.md), [parity](docs/parity.md).
+Docs: [models](docs/models.md), [forward pass and RoPE](docs/forward_pass.md), [parity](docs/parity.md),
+[engine, KV cache and optimisations](docs/engine.md).
 
 ## Related work
 

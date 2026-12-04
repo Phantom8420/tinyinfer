@@ -9,5 +9,11 @@ DRAFT - research code, results unreviewed.
 - [ ] Run the parity tests on another CPU.
 - [ ] Try a larger model.
 - [ ] Add continuous batching or a paged KV cache.
-- [ ] Review the kernels for correctness on other CPUs (from Phase 2).
+- [ ] Review the kernels for correctness on other CPUs: only AVX2/FMA and the scalar fallback exist, tested on one CPU.
+- [ ] Review the `unsafe` blocks in engine/src/model.rs (shared output pointer across threads).
+- [ ] Repeat the timings with other programs closed, and with threads pinned to performance cores.
+- [ ] Decide whether 5e-4 is still the right float32 tolerance: the engine reaches 4.9e-4 against the official
+      float32 code (360M, `random_512`), and the scalar kernel 4.7e-4 against float64.
+- [ ] Explain why decode at the `blocked` step measured slower than at `avx2` (7.6 against 8.5 tok/s); blocking
+      should not change single-token work.
 - [ ] Rewrite the prose in your own words.
