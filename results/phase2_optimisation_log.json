@@ -1,0 +1,271 @@
+{
+  "_header": "DRAFT - research code, results unreviewed.",
+  "utc": "2026-12-04T10:44:07+00:00",
+  "git": "36564d5299e7f4dce95c588f3039c3cfd69a8e79",
+  "machine": {
+    "ram_smbios_type": 35,
+    "ram_bytes": 17179869184,
+    "battery_status": 2,
+    "power_scheme": "Power Scheme GUID: 6d4a03df-2de5-40af-90a3-0d19de833ec5  (ASUS Recommended)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "os": "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "threads": 16,
+    "ram_free_kib": 3560076,
+    "ram_configured_mts": 4800,
+    "cores": 12,
+    "ram_modules": 8,
+    "ram_rated_mts": 6400,
+    "python": "3.14.2",
+    "packages": {
+      "numpy": "2.5.1",
+      "torch": "2.14.0",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2"
+    },
+    "rustc": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ]
+  },
+  "model": "SmolLM2-360M",
+  "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+  "protocol": {
+    "prompt_tokens": 128,
+    "decode_tokens": 64,
+    "warmup": 1,
+    "runs": 5,
+    "seed": 0
+  },
+  "steps": [
+    {
+      "step": "scalar",
+      "change": "one scalar dot product per output, one thread, weights re-read for every prompt token",
+      "settings": {
+        "threads": 1,
+        "simd": false,
+        "blocked": false,
+        "fused": false
+      },
+      "max_abs_diff_vs_float64": 0.00047445422519309943,
+      "per_prompt": {
+        "prose": 0.00021641180062026422,
+        "one_token": 0.00021641180054743359,
+        "code": 0.000335489336061201,
+        "numbers": 0.00014908621614395656,
+        "unicode": 0.00037090547604190505,
+        "long_prose": 0.00047445422519309943,
+        "random_512": 0.00021134231399866366
+      },
+      "prefill_tokens_per_s": {
+        "median": 4.528823390419255,
+        "min": 4.477484752791542,
+        "max": 4.605165967968705,
+        "runs": [
+          4.528823390419255,
+          4.53100161571243,
+          4.605165967968705,
+          4.48559268630297,
+          4.477484752791542
+        ]
+      },
+      "decode_tokens_per_s": {
+        "median": 3.583093339793837,
+        "min": 3.4519334049768835,
+        "max": 3.608124404701726,
+        "runs": [
+          3.583093339793837,
+          3.6048307277666938,
+          3.5718817937956726,
+          3.4519334049768835,
+          3.608124404701726
+        ]
+      },
+      "page_faults_timed": 17
+    },
+    {
+      "step": "avx2",
+      "change": "AVX2/FMA dot products, two 8-lane accumulators",
+      "settings": {
+        "threads": 1,
+        "simd": true,
+        "blocked": false,
+        "fused": false
+      },
+      "max_abs_diff_vs_float64": 0.00039587829422327303,
+      "per_prompt": {
+        "prose": 7.735626373595039e-05,
+        "one_token": 7.735626373595039e-05,
+        "code": 0.000302477936697354,
+        "numbers": 4.294755664657757e-05,
+        "unicode": 6.907347709628198e-05,
+        "long_prose": 0.00031592418873405137,
+        "random_512": 0.00039587829422327303
+      },
+      "prefill_tokens_per_s": {
+        "median": 16.34143863157296,
+        "min": 16.03787082580326,
+        "max": 16.79885241789709,
+        "runs": [
+          16.599082249707994,
+          16.34143863157296,
+          16.188372352496053,
+          16.79885241789709,
+          16.03787082580326
+        ]
+      },
+      "decode_tokens_per_s": {
+        "median": 8.52409060506151,
+        "min": 8.441235959966736,
+        "max": 8.975803337902953,
+        "runs": [
+          8.69567367680147,
+          8.491454836712963,
+          8.441235959966736,
+          8.52409060506151,
+          8.975803337902953
+        ]
+      },
+      "page_faults_timed": 4
+    },
+    {
+      "step": "blocked",
+      "change": "16-row weight tiles reused for every prompt token; four tokens per weight-row load",
+      "settings": {
+        "threads": 1,
+        "simd": true,
+        "blocked": true,
+        "fused": false
+      },
+      "max_abs_diff_vs_float64": 0.00039587829422327303,
+      "per_prompt": {
+        "prose": 7.735626373595039e-05,
+        "one_token": 7.735626373595039e-05,
+        "code": 0.000302477936697354,
+        "numbers": 4.294755664657757e-05,
+        "unicode": 6.907347709628198e-05,
+        "long_prose": 0.00031592418873405137,
+        "random_512": 0.00039587829422327303
+      },
+      "prefill_tokens_per_s": {
+        "median": 39.852232901941036,
+        "min": 35.819516537839455,
+        "max": 49.53888202355403,
+        "runs": [
+          35.819516537839455,
+          49.53888202355403,
+          39.852232901941036,
+          39.593198445297965,
+          48.72565102133315
+        ]
+      },
+      "decode_tokens_per_s": {
+        "median": 7.567338642790652,
+        "min": 6.682042603533888,
+        "max": 8.074363882059282,
+        "runs": [
+          8.074363882059282,
+          7.644662425623379,
+          7.321132102346408,
+          6.682042603533888,
+          7.567338642790652
+        ]
+      },
+      "page_faults_timed": 3
+    },
+    {
+      "step": "threads",
+      "change": "8 threads over weight tiles and attention heads",
+      "settings": {
+        "threads": 8,
+        "simd": true,
+        "blocked": true,
+        "fused": false
+      },
+      "max_abs_diff_vs_float64": 0.00039587829422327303,
+      "per_prompt": {
+        "prose": 7.735626373595039e-05,
+        "one_token": 7.735626373595039e-05,
+        "code": 0.000302477936697354,
+        "numbers": 4.294755664657757e-05,
+        "unicode": 6.907347709628198e-05,
+        "long_prose": 0.00031592418873405137,
+        "random_512": 0.00039587829422327303
+      },
+      "prefill_tokens_per_s": {
+        "median": 64.48201271734236,
+        "min": 62.909606660563114,
+        "max": 65.23749659666535,
+        "runs": [
+          65.23749659666535,
+          65.04263671868318,
+          64.48201271734236,
+          62.909606660563114,
+          63.55456827505971
+        ]
+      },
+      "decode_tokens_per_s": {
+        "median": 16.54771573910969,
+        "min": 15.82170442178552,
+        "max": 16.6987125397016,
+        "runs": [
+          16.575114196059403,
+          15.82170442178552,
+          16.6987125397016,
+          16.54771573910969,
+          15.977218483598406
+        ]
+      },
+      "page_faults_timed": 4
+    },
+    {
+      "step": "fused_swiglu",
+      "change": "SwiGLU computed inside the gate/up tasks instead of a serial pass",
+      "settings": {
+        "threads": 8,
+        "simd": true,
+        "blocked": true,
+        "fused": true
+      },
+      "max_abs_diff_vs_float64": 0.00039587829422327303,
+      "per_prompt": {
+        "prose": 7.735626373595039e-05,
+        "one_token": 7.735626373595039e-05,
+        "code": 0.000302477936697354,
+        "numbers": 4.294755664657757e-05,
+        "unicode": 6.907347709628198e-05,
+        "long_prose": 0.00031592418873405137,
+        "random_512": 0.00039587829422327303
+      },
+      "prefill_tokens_per_s": {
+        "median": 139.5865490042761,
+        "min": 132.82975635576238,
+        "max": 142.2415512689119,
+        "runs": [
+          142.2415512689119,
+          139.5865490042761,
+          137.62774919532575,
+          141.39307750543318,
+          132.82975635576238
+        ]
+      },
+      "decode_tokens_per_s": {
+        "median": 19.609848580713095,
+        "min": 19.392874548826484,
+        "max": 19.6532147270018,
+        "runs": [
+          19.607017768300324,
+          19.392874548826484,
+          19.6532147270018,
+          19.615021489949832,
+          19.609848580713095
+        ]
+      },
+      "page_faults_timed": 5
+    }
+  ]
+}
