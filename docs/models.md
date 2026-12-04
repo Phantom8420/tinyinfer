@@ -35,4 +35,4 @@ A speedup may be small or absent; Phase 4 measures it.
 ## Licence notes
 
 The repository holds no weights. Weights go to `%LOCALAPPDATA%\tinyinfer\models`, or to `TINYINFER_MODELS` if set.
-The licence was read from the model card metadata; it has not been independently verified.
+The licence was read from the model card metadata; it needs a human check (see TODO.md).
