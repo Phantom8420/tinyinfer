@@ -1,0 +1,191 @@
+{
+  "_header": "DRAFT - research code, results unreviewed.",
+  "utc": "2026-12-04T10:44:49+00:00",
+  "git": "11260a5bc4345d24be305fa9e54bfe7a68be1c9f",
+  "machine": {
+    "ram_smbios_type": 35,
+    "ram_bytes": 17179869184,
+    "battery_status": 2,
+    "power_scheme": "Power Scheme GUID: 6d4a03df-2de5-40af-90a3-0d19de833ec5  (ASUS Recommended)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H",
+    "os": "Microsoft Windows 11 Home Single Language 10.0.26300",
+    "threads": 16,
+    "ram_free_kib": 5065656,
+    "ram_configured_mts": 4800,
+    "cores": 12,
+    "ram_modules": 8,
+    "ram_rated_mts": 6400,
+    "python": "3.14.2",
+    "packages": {
+      "numpy": "2.5.1",
+      "torch": "2.14.0",
+      "transformers": "5.17.0",
+      "tokenizers": "0.23.2"
+    },
+    "rustc": [
+      "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "binary: rustc",
+      "commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "commit-date: 2026-11-25",
+      "host: x86_64-pc-windows-gnu",
+      "release: 1.100.1",
+      "LLVM version: 23.1.5"
+    ]
+  },
+  "seed": 0,
+  "engine": {
+    "threads": 8,
+    "simd": true,
+    "blocked": true,
+    "fused": true,
+    "max_chunk": 64
+  },
+  "models": {
+    "SmolLM2-135M": {
+      "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "rows": [
+        {
+          "prompt": "prose",
+          "tokens": 7,
+          "engine_vs_float64_max_abs_diff": 0.0002123434880563213,
+          "engine_vs_official_float32_max_abs_diff": 0.00010061264038085938,
+          "official_float32_vs_float64_max_abs_diff": 0.0001850810830288374,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "one_token",
+          "tokens": 1,
+          "engine_vs_float64_max_abs_diff": 0.0002123434881617925,
+          "engine_vs_official_float32_max_abs_diff": 0.00022459030151367188,
+          "official_float32_vs_float64_max_abs_diff": 7.001125687189358e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "code",
+          "tokens": 17,
+          "engine_vs_float64_max_abs_diff": 7.281411681603345e-05,
+          "engine_vs_official_float32_max_abs_diff": 8.7738037109375e-05,
+          "official_float32_vs_float64_max_abs_diff": 6.378000029627628e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "numbers",
+          "tokens": 19,
+          "engine_vs_float64_max_abs_diff": 0.00020067321204919608,
+          "engine_vs_official_float32_max_abs_diff": 0.00030612945556640625,
+          "official_float32_vs_float64_max_abs_diff": 0.00020820988645908756,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "unicode",
+          "tokens": 15,
+          "engine_vs_float64_max_abs_diff": 0.00012022021505586622,
+          "engine_vs_official_float32_max_abs_diff": 0.0001277923583984375,
+          "official_float32_vs_float64_max_abs_diff": 8.056169652626011e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "long_prose",
+          "tokens": 349,
+          "engine_vs_float64_max_abs_diff": 0.00024056794620719302,
+          "engine_vs_official_float32_max_abs_diff": 0.000354766845703125,
+          "official_float32_vs_float64_max_abs_diff": 0.00014816586839216939,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "random_512",
+          "tokens": 512,
+          "engine_vs_float64_max_abs_diff": 0.00012387266376379102,
+          "engine_vs_official_float32_max_abs_diff": 0.0001316070556640625,
+          "official_float32_vs_float64_max_abs_diff": 0.00011480839688360334,
+          "argmax_agreement_with_official": 1.0
+        }
+      ]
+    },
+    "SmolLM2-360M": {
+      "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "rows": [
+        {
+          "prompt": "prose",
+          "tokens": 7,
+          "engine_vs_float64_max_abs_diff": 7.735626373595039e-05,
+          "engine_vs_official_float32_max_abs_diff": 8.106231689453125e-05,
+          "official_float32_vs_float64_max_abs_diff": 4.518667917685626e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "one_token",
+          "tokens": 1,
+          "engine_vs_float64_max_abs_diff": 7.735626373595039e-05,
+          "engine_vs_official_float32_max_abs_diff": 8.678436279296875e-05,
+          "official_float32_vs_float64_max_abs_diff": 3.6634910165034285e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "code",
+          "tokens": 17,
+          "engine_vs_float64_max_abs_diff": 0.000302477936697354,
+          "engine_vs_official_float32_max_abs_diff": 0.00023126602172851562,
+          "official_float32_vs_float64_max_abs_diff": 0.00011610258006555796,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "numbers",
+          "tokens": 19,
+          "engine_vs_float64_max_abs_diff": 4.294755664657757e-05,
+          "engine_vs_official_float32_max_abs_diff": 5.626678466796875e-05,
+          "official_float32_vs_float64_max_abs_diff": 4.6823617992242106e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "unicode",
+          "tokens": 15,
+          "engine_vs_float64_max_abs_diff": 6.907347709628198e-05,
+          "engine_vs_official_float32_max_abs_diff": 0.00014066696166992188,
+          "official_float32_vs_float64_max_abs_diff": 8.046243314385748e-05,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "long_prose",
+          "tokens": 349,
+          "engine_vs_float64_max_abs_diff": 0.00031592418873405137,
+          "engine_vs_official_float32_max_abs_diff": 0.00016641616821289062,
+          "official_float32_vs_float64_max_abs_diff": 0.0001928918864777529,
+          "argmax_agreement_with_official": 1.0,
+          "greedy_tokens": 64,
+          "greedy_identical": true
+        },
+        {
+          "prompt": "random_512",
+          "tokens": 512,
+          "engine_vs_float64_max_abs_diff": 0.00039587829422327303,
+          "engine_vs_official_float32_max_abs_diff": 0.0004909038543701172,
+          "official_float32_vs_float64_max_abs_diff": 0.0001010956484908121,
+          "argmax_agreement_with_official": 1.0
+        }
+      ]
+    }
+  }
+}
